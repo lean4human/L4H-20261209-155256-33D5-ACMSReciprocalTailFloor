@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 the step defines U at 2 and preserves the separate initial values at 0 and 1.",
+      "clause": "recurrence",
+      "conclusion": "The specialized step is U at j+2 equal to s times U at j+1 minus t times U at j.",
+      "definitions": "Equation (2) uses a signed second parameter. The target passes -t to U, realizing the negative recurrence coefficient.",
+      "dependencies": "The recurrence is defined locally over integer values and natural indices and is independent of the cited solution.",
+      "hypotheses": "The values at zero and one are fixed and the recursive step applies for all j≥0.",
+      "nonvacuity": "The admissible signed pair (3,-1) gives the specified recurrence, with its first positive term equal to one.",
+      "quantifiers": "The recursive definition applies to every natural index for each pair of integer parameters.",
+      "scope_and_credit": "The four paper authors define the generalized Fibonacci recurrence in §1, before its specialization in §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The magnitude t=1 is allowed, and s=t+1 is admitted when the explicit exclusion permits it.",
+      "clause": "coefficient-domain",
+      "conclusion": "Each integer coefficient pair satisfying these inequalities and the exclusion has the same convergence and floor obligations.",
+      "definitions": "The positive magnitude t is converted to the signed second argument -t in each use of U.",
+      "dependencies": "The comparisons are ordinary integer inequalities and introduce no conditions on real roots.",
+      "hypotheses": "The two premises 1 ≤ t and t < s implement precisely the inequalities s > t ≥ 1.",
+      "nonvacuity": "The pair (s,t)=(3,1) satisfies the inequalities and the separate signed-pair hypothesis.",
+      "quantifiers": "Both parameters are universally quantified over the integers in the numerical setting of section 4.",
+      "scope_and_credit": "The coefficient range is the range in the first display of the four authors’ Conjecture 4.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The archive records U_j=j for (2,-1), giving the harmonic reciprocal tail excluded by the source.",
+      "clause": "excluded-pair",
+      "conclusion": "All permitted pairs still carry the two conclusions of convergence and the floor identity.",
+      "definitions": "The ordered pair is written using the actual signed second coefficient, so it is (s,-t).",
+      "dependencies": "Lean uses equality and negation for a pair of integers, so the exclusion is independent of n and r.",
+      "hypotheses": "The premise (s,-t) ≠ (2,-1) reproduces the paper’s exclusion with both signs preserved.",
+      "nonvacuity": "For example (s,t)=(3,1) has signed pair (3,-1), which is distinct from the excluded pair.",
+      "quantifiers": "The exclusion applies to every candidate coefficient pair before quantification over n and r.",
+      "scope_and_credit": "The sentence immediately before Conjecture 4.6 attributes the excluded parameters to convergence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1, r(n-1)=0. Natural subtraction agrees with ordinary subtraction because n is positive.",
+      "clause": "positive-indices",
+      "conclusion": "The conclusion covers the sampled tail for every such pair, including r=1 and n=1.",
+      "definitions": "The starting point n fixes the first tail index and r is the stride in each sampled sequence index.",
+      "dependencies": "All sample indices use natural multiplication, and the only right-end index subtraction is n-1.",
+      "hypotheses": "The bounds 1 ≤ n and 1 ≤ r over naturals implement the source convention for P.",
+      "nonvacuity": "Both bounds can hold simultaneously at n=r=1, and either parameter can grow independently.",
+      "quantifiers": "For each allowed coefficient pair, n and r independently range over all positive integers.",
+      "scope_and_credit": "The positive-integer convention is introduced by the paper authors in §1 and used in Conjecture 4.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At offset zero the term is the reciprocal of U at rn, so the first term of the paper tail is included.",
+      "clause": "tail-convergence",
+      "conclusion": "The Summable conjunct explicitly supplies the convergence presupposed by the source formula.",
+      "definitions": "The natural offset k gives original index n+k and the real summand is one divided by U at r(n+k).",
+      "dependencies": "Mathlib supplies real division and Summable. Summability rules out a default tsum for a divergent series.",
+      "hypotheses": "Positive n and r keep every sampled index in the positive range under the same coefficient assumptions.",
+      "nonvacuity": "The fixed proof supplies positivity of the sampled sequence at positive indices, giving nonzero denominators.",
+      "quantifiers": "Every admissible parameter tuple has a summability obligation indexed by all natural offsets.",
+      "scope_and_credit": "The paper motivates the parameter exclusion by convergence, and the fixed TrureTuring result proves summability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the earlier sampled term is U at zero, and the final subtraction of one still applies.",
+      "clause": "floor-identity",
+      "conclusion": "The integer right side is U at rn minus U at r(n-1) minus one, in the order shown in the source.",
+      "definitions": "The inverse is taken of the full real sum after reindexing. The integer floor gives the type of the right side.",
+      "dependencies": "Mathlib defines tsum, real inverse and the integer floor, while the locally defined U supplies both integer endpoints.",
+      "hypotheses": "The equation uses the first-clause premises and shares them with the explicit summability obligation.",
+      "nonvacuity": "The fixed proof gives a positive tail and the target requires convergence, so the reciprocal is an ordinary real inverse.",
+      "quantifiers": "The floor equality is asserted for each allowed pair of coefficients, starting index and stride.",
+      "scope_and_credit": "The four paper authors pose this first equality. The fixed TrureTuring result proves it together with convergence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04104788e7177290a7d19d9a86f38f09a06c6bce22abb8c82430af5ac79e055e",
+  "repository": "lean4human/L4H-20261209-155256-33D5-ACMSReciprocalTailFloor",
+  "reviewer_operation": "site-review--7AGYeCDJ-Z9g7B8cQFR9pF-k_dNQ_KSLi2Gemxw0mQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover both initial values and the recurrence from equation (2), the integer coefficient domain, the signed pair exclusion, and both positive index quantifiers. The target includes the real reciprocal tail from n, convergence, and the integer floor equality with both sampled endpoints and the final subtraction of one. These cover the first display of Conjecture 4.6. Its second display is a separate squared-reciprocal question.",
+  "source_digest": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb",
+  "target_id": "proposition"
+}

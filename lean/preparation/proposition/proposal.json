@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $U_j=\\{j\\}_{s,-t}$ for the integer sequence defined by\n$$\nU_0=0,\\qquad U_1=1,\\qquad U_{j+2}=sU_{j+1}-tU_j\\quad(j\\ge 0).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "def ACMSReciprocalTailFloor.U (s t : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => s * ACMSReciprocalTailFloor.U s t (n + 1) + t * ACMSReciprocalTailFloor.U s t n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s,t\\in\\mathbb Z$ satisfy $s>t\\ge 1$",
+      "id": "coefficient-domain",
+      "lean_fragment": "∀ s t : ℤ, 1 ≤ t → t < s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $(s,-t)\\ne(2,-1)$. Let $n,r\\in\\mathbb Z_{>0}$.",
+      "id": "excluded-pair",
+      "lean_fragment": "  ∀ s t : ℤ, 1 ≤ t → t < s → (s, -t) ≠ (2, -1) → ∀ n r : ℕ, 1 ≤ n → 1 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,r\\in\\mathbb Z_{>0}$. Write $U_j=\\{j\\}_{s,-t}$",
+      "id": "positive-indices",
+      "lean_fragment": "∀ n r : ℕ, 1 ≤ n → 1 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the real series below converges and that the floor of its reciprocal is given by\n$$\n\\left\\lfloor\\left(\\sum_{k=n}^{\\infty}\\frac{1}{U_{rk}}\\right)^{-1}\\right\\rfloor\n=U_{rn}-U_{r(n-1)}-1.\n$$",
+      "id": "tail-convergence",
+      "lean_fragment": "Summable (fun k : ℕ => (1 : ℝ) / (ACMSReciprocalTailFloor.U s (-t) (r * (n + k)) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\lfloor\\left(\\sum_{k=n}^{\\infty}\\frac{1}{U_{rk}}\\right)^{-1}\\right\\rfloor\n=U_{rn}-U_{r(n-1)}-1.\n$$",
+      "id": "floor-identity",
+      "lean_fragment": "⌊(∑' k : ℕ, (1 : ℝ) / (ACMSReciprocalTailFloor.U s (-t) (r * (n + k)) : ℝ))⁻¹⌋ =\n        ACMSReciprocalTailFloor.U s (-t) (r * n) -\n          ACMSReciprocalTailFloor.U s (-t) (r * (n - 1)) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bb753b986c249e51e02406aeb859f557345053f",
+  "reading": {
+    "en": {
+      "contribution": "The target states convergence and the first floor equality uniformly for every allowed integer coefficient pair, positive starting point and positive stride.",
+      "credit": "Amdeberhan, Chen, Moll and Sagan pose the first identity in Conjecture 4.6. The fixed TrureTuring declaration proves it and the convergence of the tail.",
+      "motivation": "With a negative second recurrence coefficient, the conjecture expresses the floor of the inverse reciprocal tail in terms of consecutive sampled sequence values.",
+      "statement": "Show that the real series below converges and that the floor of its reciprocal is given by\n$$\n\\left\\lfloor\\left(\\sum_{k=n}^{\\infty}\\frac{1}{U_{rk}}\\right)^{-1}\\right\\rfloor\n=U_{rn}-U_{r(n-1)}-1.\n$$",
+      "title": "Amdeberhan–Chen–Moll–Sagan Conjecture 4.6 on generalized Fibonacci reciprocal tails (first clause)"
+    },
+    "zh": {
+      "contribution": "目标固定猜想 4.6 第一式，涵盖全部允许的整数系数、正起点和正步长，并明确要求实数倒数尾和收敛。",
+      "credit": "第一式由 Tewodros Amdeberhan、Xi Chen、Victor H. Moll 和 Bruce E. Sagan 提出。固定的 TrureTuring 声明证明第一式及其收敛性。",
+      "motivation": "论文研究第二递推系数为负的广义斐波那契数。猜想用抽样数列的相邻两项表示倒数尾和的倒数向下取整后的值。",
+      "statement": "证明下式中的实数级数收敛，且取倒数后向下取整得到\n$$\n\\left\\lfloor\\left(\\sum_{k=n}^{\\infty}\\frac{1}{U_{rk}}\\right)^{-1}\\right\\rfloor\n=U_{rn}-U_{r(n-1)}-1.\n$$",
+      "title": "Amdeberhan–Chen–Moll–Sagan 猜想 4.6 第一式：广义斐波那契数倒数尾和的取整"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155256-33D5-ACMSReciprocalTailFloor",
+  "review_scope": {
+    "boundary_cases": "The bounds allow n=1, where the earlier endpoint uses U at zero, and r=1. The ordered pair (2,-1) is excluded as in the source.",
+    "correspondence": {
+      "conclusion": "The real reciprocal tail is summable and the floor of its inverse is U at rn minus U at r(n-1) minus one.",
+      "correspondence": "The natural offset k gives the paper index n+k, with each denominator cast to the reals before division. The inverse of the full tail is then floored as an integer.",
+      "definitions": "Lean defines the generalized Fibonacci recurrence over the integers with initial values zero and one, then specializes the signed second coefficient to -t.",
+      "hypotheses": "The coefficients are integral, satisfy 1 ≤ t and t < s, and obey the signed-pair exclusion. Both the starting index and stride are positive.",
+      "reviewer": "site-review--7AGYeCDJ-Z9g7B8cQFR9pF-k_dNQ_KSLi2Gemxw0mQ",
+      "scope": "The paper authors pose Conjecture 4.6. The target covers its first display. The next displayed identity uses squared denominators and its own hypotheses.",
+      "source_statement": "The source is the first display of Conjecture 4.6 on p. 13 of the pinned preprint, together with equation (2) and the positive-index convention on p. 2."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines U in the same file. The separate solution identifies U with the fixed upstream recurrence before invoking result.",
+    "domains": "The recurrence uses integer coefficients and values and natural sample indices. The tail is real and its inverse has an integer floor.",
+    "nonvacuity": "The tuple (s,t,n,r)=(3,1,1,1) lies in the domain. The fixed result supplies convergence, using the positive sampled terms.",
+    "preparer": "site-publication-3bb753b986c249e51e02406aeb859f557345053f",
+    "reviewer": "site-review--7AGYeCDJ-Z9g7B8cQFR9pF-k_dNQ_KSLi2Gemxw0mQ",
+    "source_sha256": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb",
+    "target_digest": "c43a89d1f3f0b7ba55e528fed0dac3a258668fdf090cc92c6be1401bee5fbf02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tewodros Amdeberhan",
+      "Xi Chen",
+      "Victor H. Moll",
+      "Bruce E. Sagan"
+    ],
+    "locator": "§4, arXiv v2 p. 13 (PDF p. 13), Conjecture 4.6, first displayed identity. The recurrence and positive-index convention are in §1, p. 2, equation (2) and the opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "Holliday and Komatsu prove the reciprocal and squared-reciprocal identities for second coefficient +1 and stride 1, as recalled in Theorem 4.4. Amdeberhan, Chen, Moll, and Sagan extend the positive-coefficient reciprocal identity to s ≥ t ≥ 1 and arbitrary positive stride in Theorem 4.5, which also covers the squared case at t = 1 and arbitrary positive stride. The fixed TrureTuring declaration proves the first clause of Conjecture 4.6, including convergence.",
+    "revision": "3bb753b986c249e51e02406aeb859f557345053f",
+    "sha256": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb"
+  },
+  "source_digest": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb",
+  "sources": {
+    "README.md": {
+      "sha256": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The generalized Fibonacci numbers of equation (2), at integer parameters. -/\ndef ACMSReciprocalTailFloor.U (s t : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => s * ACMSReciprocalTailFloor.U s t (n + 1) + t * ACMSReciprocalTailFloor.U s t n\n\n/-- Conjecture 4.6, first clause, with convergence of the reciprocal tail. -/\ndef wishpool_target_prop : Prop :=\n  ∀ s t : ℤ, 1 ≤ t → t < s → (s, -t) ≠ (2, -1) → ∀ n r : ℕ, 1 ≤ n → 1 ≤ r →\n    Summable (fun k : ℕ => (1 : ℝ) / (ACMSReciprocalTailFloor.U s (-t) (r * (n + k)) : ℝ)) ∧\n      ⌊(∑' k : ℕ, (1 : ℝ) / (ACMSReciprocalTailFloor.U s (-t) (r * (n + k)) : ℝ))⁻¹⌋ =\n        ACMSReciprocalTailFloor.U s (-t) (r * n) -\n          ACMSReciprocalTailFloor.U s (-t) (r * (n - 1)) - 1\n",
+    "state": "preparing",
+    "target_digest": "c43a89d1f3f0b7ba55e528fed0dac3a258668fdf090cc92c6be1401bee5fbf02"
+  },
+  "target_id": "proposition"
+}
