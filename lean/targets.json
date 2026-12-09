@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155256-33D5-ACMSReciprocalTailFloor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that the real series below converges and that the floor of its reciprocal is given by\n$$\n\\left\\lfloor\\left(\\sum_{k=n}^{\\infty}\\frac{1}{U_{rk}}\\right)^{-1}\\right\\rfloor\n=U_{rn}-U_{r(n-1)}-1.\n$$",
+          "title": "Amdeberhan–Chen–Moll–Sagan Conjecture 4.6 on generalized Fibonacci reciprocal tails (first clause)",
+          "value": "The identity determines the floor of the inverse tail from two consecutive terms of the sampled sequence, for every allowed negative second coefficient and every positive stride."
+        },
+        "zh": {
+          "statement": "证明下式中的实数级数收敛，且取倒数后向下取整得到\n$$\n\\left\\lfloor\\left(\\sum_{k=n}^{\\infty}\\frac{1}{U_{rk}}\\right)^{-1}\\right\\rfloor\n=U_{rn}-U_{r(n-1)}-1.\n$$",
+          "title": "Amdeberhan–Chen–Moll–Sagan 猜想 4.6 第一式：广义斐波那契数倒数尾和的取整",
+          "value": "该恒等式适用于第二递推系数为负的指定参数范围及任意正步长，只需抽样数列的相邻两项即可确定尾和倒数的整数部分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tewodros Amdeberhan",
+          "Xi Chen",
+          "Victor H. Moll",
+          "Bruce E. Sagan"
+        ],
+        "locator": "§4, arXiv v2 p. 13 (PDF p. 13), Conjecture 4.6, first displayed identity. The recurrence and positive-index convention are in §1, p. 2, equation (2) and the opening paragraph.",
+        "path": "README.md",
+        "prior_credit": "Holliday and Komatsu prove the reciprocal and squared-reciprocal identities for second coefficient +1 and stride 1, as recalled in Theorem 4.4. Amdeberhan, Chen, Moll, and Sagan extend the positive-coefficient reciprocal identity to s ≥ t ≥ 1 and arbitrary positive stride in Theorem 4.5, which also covers the squared case at t = 1 and arbitrary positive stride. The fixed TrureTuring declaration proves the first clause of Conjecture 4.6, including convergence.",
+        "revision": "3bb753b986c249e51e02406aeb859f557345053f",
+        "sha256": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb"
+      },
+      "state": "preparing",
+      "target_digest": "c43a89d1f3f0b7ba55e528fed0dac3a258668fdf090cc92c6be1401bee5fbf02"
+    }
+  }
 }
