@@ -24,6 +24,30 @@
           "value": "该恒等式适用于第二递推系数为负的指定参数范围及任意正步长，只需抽样数列的相邻两项即可确定尾和倒数的整数部分。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds allow n=1, where the earlier endpoint uses U at zero, and r=1. The ordered pair (2,-1) is excluded as in the source.",
+        "correspondence": {
+          "conclusion": "The real reciprocal tail is summable and the floor of its inverse is U at rn minus U at r(n-1) minus one.",
+          "correspondence": "The natural offset k gives the paper index n+k, with each denominator cast to the reals before division. The inverse of the full tail is then floored as an integer.",
+          "definitions": "Lean defines the generalized Fibonacci recurrence over the integers with initial values zero and one, then specializes the signed second coefficient to -t.",
+          "hypotheses": "The coefficients are integral, satisfy 1 ≤ t and t < s, and obey the signed-pair exclusion. Both the starting index and stride are positive.",
+          "reviewer": "site-review--7AGYeCDJ-Z9g7B8cQFR9pF-k_dNQ_KSLi2Gemxw0mQ",
+          "scope": "The paper authors pose Conjecture 4.6. The target covers its first display. The next displayed identity uses squared denominators and its own hypotheses.",
+          "source_statement": "The source is the first display of Conjecture 4.6 on p. 13 of the pinned preprint, together with equation (2) and the positive-index convention on p. 2."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines U in the same file. The separate solution identifies U with the fixed upstream recurrence before invoking result.",
+        "domains": "The recurrence uses integer coefficients and values and natural sample indices. The tail is real and its inverse has an integer floor.",
+        "evidence": {
+          "audit_sha256": "dc13be698d1f8238696544f1ce40b20509ff32564d1c0489d0b505eb3c085b42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "04104788e7177290a7d19d9a86f38f09a06c6bce22abb8c82430af5ac79e055e"
+        },
+        "nonvacuity": "The tuple (s,t,n,r)=(3,1,1,1) lies in the domain. The fixed result supplies convergence, using the positive sampled terms.",
+        "preparer": "site-publication-3bb753b986c249e51e02406aeb859f557345053f",
+        "reviewer": "site-review--7AGYeCDJ-Z9g7B8cQFR9pF-k_dNQ_KSLi2Gemxw0mQ",
+        "source_sha256": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb",
+        "target_digest": "c43a89d1f3f0b7ba55e528fed0dac3a258668fdf090cc92c6be1401bee5fbf02"
+      },
       "source": {
         "authors": [
           "Tewodros Amdeberhan",
@@ -37,7 +61,7 @@
         "revision": "3bb753b986c249e51e02406aeb859f557345053f",
         "sha256": "829ddfb82f72a62c39b1412c66ff83e80f08618f3937ec557ad8dbbad81e32eb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c43a89d1f3f0b7ba55e528fed0dac3a258668fdf090cc92c6be1401bee5fbf02"
     }
   }
